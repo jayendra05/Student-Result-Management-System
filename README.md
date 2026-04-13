@@ -1,110 +1,53 @@
 
+---
 
-# 🐳 How to Run Daily Expense Tracking System using Docker
+# 🎓 Student Result Management System (PHP + MySQL + Docker)
 
-## 🔧 Prerequisites
-
-* Install **Docker**
-* Install **Docker Compose**
+A simple web-based **Student Result Management System (SRMS)** built with **PHP** and **MySQL**, containerized using **Docker** for easy setup and deployment.
 
 ---
 
-## 📁 Project Structure
-
-Make sure your project looks like this:
+## 📦 Project Structure
 
 ```
-project/
-│
+.
 ├── docker-compose.yml
-├── dets/                # PHP project files
-├── sql_file/
-│   └── detsdb.sql       # Database file
-└── Dockerfile
+├── srms/                  # PHP application source code
+├── SQL File/
+│   └── srms.sql           # Database dump
+└── Readme.txt
 ```
 
 ---
 
-## 🚀 Steps to Run the Project
+## 🚀 Features
 
-### 1. Download & Extract
+* Admin dashboard for managing:
 
-* Download the ZIP file
-* Extract it
-* Keep the `dets` folder and `sql_file` folder inside your project directory
-
----
-
-### 2. Update Database Connection
-
-Open your PHP file and ensure:
-
-```php
-$con=mysqli_connect("db", "root", "root", "detsdb");
-```
-
-✔️ This is required for Docker (not localhost)
+  * Students
+  * Classes
+  * Subjects
+  * Results
+  * Notices
+* Student result lookup
+* Secure admin login
+* MySQL database integration
+* Dockerized setup (no manual PHP/MySQL install needed)
 
 ---
 
-### 3. Create Dockerfile
+## 🐳 Run with Docker (Recommended)
 
-```dockerfile
-FROM php:8.2-apache
+### 1. Clone the repository
 
-RUN docker-php-ext-install mysqli
-
-COPY ./dets /var/www/html
-
-EXPOSE 80
+```bash
+git clone https://github.com/your-username/srms.git
+cd srms
 ```
 
 ---
 
-### 4. Create docker-compose.yml
-
-```yaml
-version: '3.8'
-
-services:
-  web:
-    build: .
-    container_name: php_app
-    ports:
-      - "8000:80"
-    volumes:
-      - ./dets:/var/www/html
-    depends_on:
-      - db
-
-  db:
-    image: mysql:5.7
-    container_name: mysql_db
-    restart: always
-    environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: detsdb
-    volumes:
-      - ./sql_file/detsdb.sql:/docker-entrypoint-initdb.d/detsdb.sql
-
-  phpmyadmin:
-    image: phpmyadmin/phpmyadmin
-    container_name: phpmyadmin
-    restart: always
-    ports:
-      - "8080:80"
-    environment:
-      PMA_HOST: db
-      MYSQL_ROOT_PASSWORD: root
-    depends_on:
-      - db
-```
-
----
-
-### 5. Run the Project
-
-Open terminal in project folder:
+### 2. Start the application
 
 ```bash
 docker-compose up --build
@@ -112,48 +55,104 @@ docker-compose up --build
 
 ---
 
-### 6. Access the Application
+### 3. Access the application
 
-* 🌐 Website → [http://localhost:8000](http://localhost:8000)
-* 🛠️ phpMyAdmin → [http://localhost:8080](http://localhost:8080)
-
----
-
-## 🔐 Login Credentials
-
-### 👤 User Panel
-
-* Username: [testuser@gmail.com](mailto:testuser@gmail.com)
-* Password: Test@123
+* 🌐 Web App: [http://localhost:8080](http://localhost:8080)
+* 🗄️ phpMyAdmin: [http://localhost:8081](http://localhost:8081)
 
 ---
 
-# ⚠️ Important Notes
+## ⚙️ Default Configuration
 
-* First run may take **10–20 seconds** (MySQL startup time)
-* Do NOT use `localhost` in PHP → always use `db`
-* If DB not loaded:
+### Database
 
-  ```bash
-  docker-compose down -v
-  docker-compose up --build
+* Database Name: `srms`
+* Host: `db`
+* Username: `root`
+* Password: `root`
+
+> The database will be automatically imported from:
+
+```
+SQL File/srms.sql
+```
+
+---
+
+## 🔐 Admin Login
+
+| Field    | Value    |
+| -------- | -------- |
+| Username | admin    |
+| Password | Test@123 |
+
+---
+
+## 👨‍🎓 Sample Student
+
+* **Name:** Anuj Kumar
+* **Roll ID:** 10861
+* **Class:** Fourth (C)
+
+---
+
+## 🛠️ Tech Stack
+
+* PHP 7.4 (Apache)
+* MySQL 5.7
+* phpMyAdmin
+* Docker & Docker Compose
+
+---
+
+## 📁 Docker Services
+
+* **web** → PHP Apache server
+* **db** → MySQL database
+* **phpmyadmin** → Database UI
+
+---
+
+## 🔧 Useful Commands
+
+### Stop containers
+
+```bash
+docker-compose down
+```
+
+### Rebuild containers
+
+```bash
+docker-compose up --build
+```
+
+---
+
+## ⚠️ Notes
+
+* Ensure ports **8080**, **8081**, and **3306** are free.
+* If database doesn't load, check volume path:
+
+  ```
+  ./SQL File/srms.sql
   ```
 
----
-
-# 🧠 Simple Understanding
-
-| Container  | Purpose               |
-| ---------- | --------------------- |
-| web        | Runs PHP website      |
-| db         | Runs MySQL database   |
-| phpmyadmin | UI to manage database |
+  (Make sure the path matches your docker-compose file)
 
 ---
 
-# ✅ Final Result
+## 📄 License
 
-✔️ No need for XAMPP/WAMP
-✔️ Fully portable project
-✔️ Runs anywhere with Docker
+This project is for educational purposes.
 
+---
+
+If you want, I can also:
+
+* Add badges (Docker, PHP version, etc.)
+* Create a `.gitignore`
+* Improve your `docker-compose.yml` (best practices)
+* Add screenshots section for GitHub
+
+Just tell me 👍
